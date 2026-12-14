@@ -1,0 +1,6 @@
+{
+  "name": "FNAF Online Mobile",
+  "description": "Unofficial open-source Android port of FNAF Online Multiplayer by BrianMPZ with cross-play networking, role gameplay, voice chat, and mobile touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

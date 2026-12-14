@@ -1,0 +1,122 @@
+name: Build & Publish Android APK Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: 'Release version tag (e.g., v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+        type: string
+      release_title:
+        description: 'Custom GitHub Release title'
+        required: true
+        default: 'FNAF Online Mobile v1.0.0'
+        type: string
+      release_notes:
+        description: 'Summary of changes / What is new in this release'
+        required: true
+        default: 'Initial unofficial open-source Android port with cross-play WebSocket lobby, 5 roles, CCTV monitor, touch HUD, and PTT voice comms.'
+        type: string
+      prerelease:
+        description: 'Mark as pre-release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build_and_release:
+    name: Build APK & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Check signing secrets and build Release APK
+        id: release_apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
+            export KEYSTORE_PATH="$PWD/my-upload-key.jks"
+            ./gradlew assembleRelease --no-daemon
+            echo "signed_release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No release keystore secrets configured; packaging unsigned release + debug APK."
+            ./gradlew assembleRelease -Pandroid.injected.signing.store.file="" --no-daemon || true
+            echo "signed_release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare release artifacts and metadata
+        id: meta
+        env:
+          INPUT_TAG: ${{ github.event.inputs.version_tag }}
+          INPUT_TITLE: ${{ github.event.inputs.release_title }}
+          INPUT_NOTES: ${{ github.event.inputs.release_notes }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p release_artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk "release_artifacts/fnaf-online-mobile-debug.apk"
+          if [ -f "app/build/outputs/apk/release/app-release.apk" ]; then
+            cp app/build/outputs/apk/release/app-release.apk "release_artifacts/fnaf-online-mobile-release.apk"
+          elif [ -f "app/build/outputs/apk/release/app-release-unsigned.apk" ]; then
+            cp app/build/outputs/apk/release/app-release-unsigned.apk "release_artifacts/fnaf-online-mobile-release-unsigned.apk"
+          fi
+
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          TITLE="${INPUT_TITLE:-FNAF Online Mobile $TAG}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "title=$TITLE" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## $TITLE"
+            echo ""
+            if [ -n "$INPUT_NOTES" ]; then
+              echo "$INPUT_NOTES"
+            else
+              echo "Automated Android APK build for tag \`$TAG\`."
+            fi
+            echo ""
+            echo "---"
+            echo "> **Unofficial Open-Source Android Port** of *FNAF Online Multiplayer* by **BrianMPZ**."
+            echo "> Original PC releases: [Game Jolt](https://gamejolt.com/games/fnaf-online/963459) | [itch.io](https://brian-mpz.itch.io/fnaf-online)"
+          } > release_notes.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.title }}
+          body_path: release_notes.md
+          prerelease: ${{ github.event.inputs.prerelease == 'true' }}
+          files: |
+            release_artifacts/*.apk

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download APK — FNAF Online Multiplayer (Unofficial Android Port)</title>
+  <meta name="description" content="Download FNAF Online Mobile Android APKs via GitHub Releases, verify builds, and configure LDPlayer or Android devices." />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <div class="disclaimer-strip">
+    <strong>UNOFFICIAL OPEN-SOURCE FAN PORT:</strong> Independent Android port of <strong>FNAF Online Multiplayer</strong> by <strong>BrianMPZ</strong>. Always verify downloads come from the official GitHub Releases tab.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="mono">FNAF ONLINE MOBILE</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Overview</a>
+        <a class="active" href="./download.html">Download APK</a>
+        <a href="./changelog.html">Changelog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge green">Android 7.0+ (API 24+) • ARM64 &amp; x86_64 Emulator Ready</span>
+        <h1>Download FNAF Online Mobile</h1>
+        <p class="lead">
+          Automated debug and signed/unsigned release APKs are compiled on every tagged release or manual <code class="mono">workflow_dispatch</code> run in GitHub Actions.
+        </p>
+        <div class="cta-row">
+          <a id="gh-latest-release" class="btn btn-primary" href="../../releases/latest">Open Latest GitHub Release</a>
+          <a id="gh-all-releases" class="btn" href="../../releases">Browse All Releases</a>
+          <a class="btn btn-danger" href="https://gamejolt.com/get/build?game=963459&build=2100494" target="_blank" rel="noopener noreferrer">Download Original PC Build (#2100494)</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <article class="card">
+          <h2>1. Install on Android Phone / Tablet</h2>
+          <ol>
+            <li>Open the <strong>GitHub Releases</strong> page and download <code class="mono">fnaf-online-mobile-release.apk</code> (or <code class="mono">fnaf-online-mobile-debug.apk</code> for testing).</li>
+            <li>Tap the downloaded APK and allow <em>Install from unknown sources</em> for your browser or file manager.</li>
+            <li>Launch <strong>FNAF Online</strong> in landscape orientation.</li>
+            <li>When prompted for <strong>Microphone (RECORD_AUDIO)</strong>, grant access to enable Push-To-Talk / Open-Mic voice chat, or choose <em>Play Muted</em> to continue with quick-chat callouts.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h2>2. Play on Emulator (LDPlayer / BlueStacks)</h2>
+          <ol>
+            <li>Drag and drop the downloaded <code class="mono">.apk</code> directly onto your Android emulator window.</li>
+            <li>Set emulator orientation to <strong>Landscape (1280×720 or 1920×1080)</strong>.</li>
+            <li>To connect to a local PC server on the same host machine, use the preset WebSocket endpoint <code class="mono">ws://10.0.2.2:7777/ws</code> in <strong>Settings → Cross-Play Server</strong>.</li>
+            <li>Adjust <strong>Touch HUD Scale (80%–130%)</strong> in Settings for keyboard-mapped or mouse gameplay.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <article class="card">
+          <h2>Build From Source</h2>
+          <p>Clone the repository and compile directly with Gradle (JDK 17 + Android SDK):</p>
+          <pre class="code-block mono">./gradlew testDebugUnitTest
+./gradlew assembleDebug
+# Output: app/build/outputs/apk/debug/app-debug.apk</pre>
+        </article>
+
+        <article class="card">
+          <h2>Permissions Transparency</h2>
+          <ul>
+            <li><code class="mono">INTERNET</code> &amp; <code class="mono">ACCESS_NETWORK_STATE</code>: Connect to cross-play WebSocket lobbies.</li>
+            <li><code class="mono">RECORD_AUDIO</code> (Runtime): Optional Push-To-Talk / Open-Mic voice chat; never records when muted.</li>
+            <li><code class="mono">MODIFY_AUDIO_SETTINGS</code>: Switch between loudspeaker and earpiece voice routing.</li>
+            <li><code class="mono">VIBRATE</code>: Tactile haptic feedback on door slams and camera switches (toggleable).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Original PC game by <strong>BrianMPZ</strong>: <a href="https://gamejolt.com/games/fnaf-online/963459" target="_blank" rel="noopener noreferrer">Game Jolt</a> • <a href="https://brian-mpz.itch.io/fnaf-online" target="_blank" rel="noopener noreferrer">itch.io</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Automatically rewrite GitHub Releases URLs when hosted on *.github.io/<repo>/
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const user = host.split(".")[0];
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        const repo = parts.length > 0 ? parts[0] : "";
+        if (user && repo) {
+          const base = "https://github.com/" + user + "/" + repo;
+          document.getElementById("gh-latest-release").href = base + "/releases/latest";
+          document.getElementById("gh-all-releases").href = base + "/releases";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

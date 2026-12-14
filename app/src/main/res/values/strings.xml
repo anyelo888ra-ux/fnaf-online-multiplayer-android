@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">FNAF Online</string>
+    <string name="app_subtitle">Unofficial Android Port • Original by BrianMPZ</string>
+    <string name="disclaimer_banner">UNOFFICIAL OPEN-SOURCE FAN PORT FOR ANDROID. Original PC game by BrianMPZ. Not affiliated with Scott Cawthon or official releases.</string>
+    <string name="mic_permission_title">Voice Comms Authorization</string>
+    <string name="mic_permission_rationale">Push-To-Talk (PTT) voice chat lets Security, Parts &amp; Service, Backstage, and Janitor teammates warn each other about animatronic movements in real time. Audio is only captured while you hold PTT or enable open mic.</string>
+    <string name="mic_permission_denied">Microphone access denied. You can still play, use quick-chat tactical callouts, and hear room alerts, or grant mic access in Android Settings.</string>
+    <string name="btn_grant_mic">Enable Mic</string>
+    <string name="btn_continue_muted">Play Muted</string>
+    <string name="btn_open_settings">App Settings</string>
+</resources>

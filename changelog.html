@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — FNAF Online Multiplayer (Unofficial Android Port)</title>
+  <meta name="description" content="Release history and feature changelog for the unofficial open-source Android port of FNAF Online Multiplayer." />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <div class="disclaimer-strip">
+    <strong>UNOFFICIAL OPEN-SOURCE FAN PORT:</strong> Community Android port of <strong>FNAF Online Multiplayer</strong> by <strong>BrianMPZ</strong>.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="mono">FNAF ONLINE MOBILE</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./download.html">Download APK</a>
+        <a class="active" href="./changelog.html">Changelog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge amber">Release Log &amp; Build Notes</span>
+        <h1>Version Changelog</h1>
+        <p class="lead">
+          Tracked milestones for the Kotlin + Jetpack Compose Android client, cross-play networking protocol, and automated GitHub Releases pipeline.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container" style="display: grid; gap: 18px;">
+        <article class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 10px;">
+            <h2 style="margin: 0;">v1.0.0 — Full 7-Night Cross-Play Release</h2>
+            <span class="badge green mono">2026-12-14</span>
+          </div>
+          <h3>Added &amp; Enhanced</h3>
+          <ul>
+            <li><strong>Full 7-Night Progression (Nights 1–7):</strong> Escalating AI speed, drain multipliers, <span style="color: var(--crimson);">NIGHT SIX!?</span> and <span style="color: var(--crimson);">Night 7 (20/20)</span> overtime modes, persistent star completion tracking, and an optional <em>Unlock All 7 Nights</em> sandbox switch.</li>
+            <li><strong>Authentic Role Mechanics &amp; Spectator:</strong>
+              <ul>
+                <li><em>Security Office:</em> 11-node CCTV monitor with Night Vision mode, Freddy Music Box winding, Foxy flash stalling, L/R doors &amp; lights, and timed 4-digit Security Code challenges.</li>
+                <li><em>Parts &amp; Service:</em> +10% Reserve Power grid routing, thermal management (&lt;120°C limit with Vent Heat), and 5-letter terminal cipher minigame.</li>
+                <li><em>Backstage:</em> Auxiliary generator cranking (+7% Power), 3-stage system reboot, and escalating-cost Prototype Endo-01 shocks at the floor X zone.</li>
+                <li><em>Janitor's Closet:</em> Golden Freddy Suit Oxygen meter, Open/Close Mask exposure protection, Audio Lure diminishing efficiency, and Motion Sensor toggle.</li>
+                <li><em>Purple Guy &amp; Spectate:</em> Hourly Purple Orbs for jamming cameras / sending Security Codes / surging animatronics, plus hazard-free Spectator observation.</li>
+              </ul>
+            </li>
+            <li><strong>Procedural Dynamic Camera Feeds:</strong> Custom Compose <code class="mono">Canvas</code> CCTV rendering (Show Stage spotlights, Pirate Cove curtains, corridor perspective flickering, Kitchen audio waveform, Backstage Endo-01 tracker, and glowing animatronic silhouettes).</li>
+            <li><strong>Lobby Parity &amp; Accessibility:</strong> Public/Private lobby visibility + password, 9 lobby languages (<code class="mono">ENG/SPA/POR/RUS/FRA/POL/DEU/JPN/CHN</code>), Shuffle Roles, Purple Guy Threat Strength slider, In-Lobby Chat, Flashing Lights warning, 5-page How To Play Manual, and accessibility toggles (<em>Remove Triggering Flashing</em>, <em>Remove Static Effect</em>, <em>Replace Jumpscare Sound</em>, <em>Disable Voice Chat SFX</em>).</li>
+            <li><strong>Independent GitHub Pages Static Website &amp; CI/CD:</strong> Standalone <code class="mono">index.html</code>, <code class="mono">download.html</code>, and <code class="mono">changelog.html</code> plus <code class="mono">.github/workflows/release.yml</code> with custom <code class="mono">workflow_dispatch</code> release title, tag, and release notes.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>MIT License • Original PC releases by BrianMPZ on <a href="https://gamejolt.com/games/fnaf-online/963459" target="_blank" rel="noopener noreferrer">Game Jolt</a> and <a href="https://brian-mpz.itch.io/fnaf-online" target="_blank" rel="noopener noreferrer">itch.io</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

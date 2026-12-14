@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FNAF Online Multiplayer — Unofficial Android Port</title>
+  <meta name="description" content="Open-source, unofficial Kotlin/Android port of FNAF Online Multiplayer by BrianMPZ with 7-night progression, cross-play WebSocket rooms, dynamic CCTV cameras, and voice PTT." />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <div class="disclaimer-strip">
+    <strong>UNOFFICIAL OPEN-SOURCE FAN PORT:</strong> Built for Android by the community. Original PC game &amp; concept by <strong>BrianMPZ</strong>. Not affiliated with BrianMPZ or Scott Cawthon.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="mono">FNAF ONLINE MOBILE</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="active" href="./index.html">Overview</a>
+        <a href="./download.html">Download APK</a>
+        <a href="./changelog.html">Changelog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Unofficial Kotlin + Jetpack Compose Port</span>
+        <h1>FNAF Online Multiplayer<br />for Android &amp; Emulators</h1>
+        <p class="lead">
+          An open-source Android client for <strong>FNAF Online Multiplayer</strong> (originally by <strong>BrianMPZ</strong>). Engineered with a server-authoritative OkHttp WebSocket architecture for mobile/PC cross-play, full <strong>7-Night progression</strong>, procedural CCTV feeds, native touch HUD controls, and Push-To-Talk voice communication.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./download.html">Download Android APK</a>
+          <a class="btn btn-danger" href="https://gamejolt.com/games/fnaf-online/963459" target="_blank" rel="noopener noreferrer">Official Game Jolt (BrianMPZ)</a>
+          <a class="btn" href="https://brian-mpz.itch.io/fnaf-online" target="_blank" rel="noopener noreferrer">Official itch.io Page</a>
+          <a class="btn" href="./changelog.html">View Release Changelog</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2>Core Architecture &amp; Cross-Play Parity</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge green">WebSocket Cross-Play</span>
+            <h3>Shared Server Rooms</h3>
+            <p>Connects via configurable <code class="mono">ws://</code> and <code class="mono">wss://</code> endpoints using public/private room codes and passwords—no peer-to-peer hacks.</p>
+          </article>
+          <article class="card">
+            <span class="badge amber">Procedural CCTV</span>
+            <h3>Dynamic 11-Cam Monitor</h3>
+            <p>Layered Compose <code class="mono">Canvas</code> scenes for Show Stage, Pirate Cove, Backstage Endo-01, Kitchen audio waves, Night Vision mode, and animatronic silhouettes.</p>
+          </article>
+          <article class="card">
+            <span class="badge violet">Voice + Accessibility</span>
+            <h3>PTT Audio &amp; Comfort Toggles</h3>
+            <p>Runtime <code class="mono">RECORD_AUDIO</code> Push-To-Talk &amp; Open-Mic controls plus toggles to remove flashing lights, remove static, and soften jumpscare audio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="container">
+        <h2>Playable Facility Roles (1–5 Players)</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Security Office</h3>
+            <p>Watch all 11 CCTV nodes with Night Vision, slam L/R blast doors, flash hallway lights, wind Freddy's Music Box, and authorize 4-digit Security Codes.</p>
+          </article>
+          <article class="card">
+            <h3>Parts &amp; Service</h3>
+            <p>Route +10% Reserve Power to the facility grid, solve 5-letter override ciphers to recharge cells, and vent rack heat below the 120°C overheat limit.</p>
+          </article>
+          <article class="card">
+            <h3>Backstage</h3>
+            <p>Crank auxiliary generators (+7% Power), reboot offline camera relays, and shock Prototype Endo-01 before it reaches the floor X marker.</p>
+          </article>
+          <article class="card">
+            <h3>Janitor's Closet</h3>
+            <p>Manage Golden Suit Oxygen, pull down the mask to block closet exposure, toggle Motion Sensors, and deploy Audio Lures.</p>
+          </article>
+          <article class="card">
+            <h3>Purple Guy</h3>
+            <p>Collect Purple Energy Orbs every hour to jam CCTV static, push Security Code popups, drain blast door power, and surge animatronics.</p>
+          </article>
+          <article class="card">
+            <h3>Spectate (Sit Out)</h3>
+            <p>Monitor facility cameras and power usage hazard-free while coordinating teammates via voice comms or quick tactical callouts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="seven-nights">
+      <div class="container">
+        <h2>Full 7-Night Progression</h2>
+        <p class="lead" style="margin-bottom: 16px;">Every cleared 6 AM shift unlocks the next night and awards a completion star saved in local DataStore (or toggle <em>Unlock All 7 Nights</em> in Settings).</p>
+        <table class="night-table">
+          <thead>
+            <tr>
+              <th>Night</th>
+              <th>Title</th>
+              <th>Aggression</th>
+              <th>Power Drain</th>
+              <th>Shift Hazards</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">Night 1</td>
+              <td>Orientation</td>
+              <td>0.24x</td>
+              <td>1.00x</td>
+              <td>Bonnie &amp; Chica test dining and hallway patrols.</td>
+            </tr>
+            <tr>
+              <td class="mono">Night 2</td>
+              <td>Pirate Watch</td>
+              <td>0.33x</td>
+              <td>1.12x</td>
+              <td>Foxy activates in Pirate Cove; Freddy's Music Box begins decaying.</td>
+            </tr>
+            <tr>
+              <td class="mono">Night 3</td>
+              <td>Midweek Surge</td>
+              <td>0.42x</td>
+              <td>1.24x</td>
+              <td>Freddy joins routes; Prototype Endo-01 stirs in Backstage; Security Codes unlock.</td>
+            </tr>
+            <tr>
+              <td class="mono">Night 4</td>
+              <td>Thermal Strain</td>
+              <td>0.51x</td>
+              <td>1.36x</td>
+              <td>Higher heat buildup in Parts &amp; Service and tighter door power budgets.</td>
+            </tr>
+            <tr>
+              <td class="mono">Night 5</td>
+              <td>Final Hours</td>
+              <td>0.60x</td>
+              <td>1.48x</td>
+              <td>Coordinated multi-hall breaches requiring active audio lures &amp; generator cranks.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color: var(--crimson); font-weight: 700;">Night 6!?</td>
+              <td style="color: var(--crimson); font-weight: 700;">Overtime Nightmare</td>
+              <td>0.72x</td>
+              <td>1.62x</td>
+              <td>Accelerated 3s movement cadence, frequent code challenges, and rapid Endo-01 climbs.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color: var(--crimson); font-weight: 700;">Night 7</td>
+              <td style="color: var(--crimson); font-weight: 700;">20/20 Shift</td>
+              <td>0.85x</td>
+              <td>1.78x</td>
+              <td>Maximum facility pressure across all animatronics, oxygen, and power systems.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="official-links">
+      <div class="container">
+        <h2>Original PC Releases by BrianMPZ</h2>
+        <div class="card">
+          <p>Support the original creator and download the official Windows/PC version directly from BrianMPZ's release channels:</p>
+          <ul>
+            <li><strong>Game Jolt Page:</strong> <a href="https://gamejolt.com/games/fnaf-online/963459" target="_blank" rel="noopener noreferrer">https://gamejolt.com/games/fnaf-online/963459</a></li>
+            <li><strong>Game Jolt Direct Build (#2100494):</strong> <a href="https://gamejolt.com/get/build?game=963459&build=2100494" target="_blank" rel="noopener noreferrer">https://gamejolt.com/get/build?game=963459&amp;build=2100494</a></li>
+            <li><strong>itch.io Page:</strong> <a href="https://brian-mpz.itch.io/fnaf-online" target="_blank" rel="noopener noreferrer">https://brian-mpz.itch.io/fnaf-online</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>MIT Licensed open-source Android client • Five Nights at Freddy's belongs to Scott Cawthon • FNAF Online Multiplayer belongs to BrianMPZ.</p>
+    </div>
+  </footer>
+</body>
+</html>
